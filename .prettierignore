@@ -1,0 +1,6 @@
+dist
+public/mockServiceWorker.js
+playwright-report
+test-results
+package-lock.json
+docs/AI_TRANSCRIPT.md
