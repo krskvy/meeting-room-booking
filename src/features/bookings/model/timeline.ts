@@ -129,11 +129,14 @@ export function getEndOptions(
   if (!start) return [];
   const from = toMinutes(start);
   const last = Math.min(from + MAX_DURATION, DAY_END);
+  const conflictsUntil = (time: number) =>
+    Boolean(findOverlap({ date, start, end: toTime(time) }, bookings, ignoreId));
+  // If the start itself is taken, every end conflicts. The start field already reports that.
+  const isStartBooked = conflictsUntil(from + 1);
 
   return timesBetween(from + MIN_DURATION, last, selected).map((time) => {
     const value = toTime(time);
-    const isBooked =
-      time > from && Boolean(findOverlap({ date, start, end: value }, bookings, ignoreId));
+    const isBooked = time > from && !isStartBooked && conflictsUntil(time);
     const label = `${value} (${time - from} min)`;
     return { value, label: isBooked ? `${label} – booked` : label, disabled: isBooked };
   });

@@ -109,6 +109,14 @@ describe('time options', () => {
     expect(getEndOptions('17:30', '', context).map(({ value }) => value)).toEqual(['18:00']);
   });
 
+  it('disables end times that run into the next booking', () => {
+    const options = getEndOptions('09:30', '', context);
+    expect(find(options, '10:00')).toMatchObject({ disabled: false });
+    expect(find(options, '10:15')).toMatchObject({ disabled: true });
+    // The start is the problem here, so the end options carry no extra warning.
+    expect(getEndOptions('10:15', '', context).some(({ disabled }) => disabled)).toBe(false);
+  });
+
   it('keeps a selected time that is not on the 15-minute grid', () => {
     expect(find(getStartOptions('13:05', context), '13:05')).toMatchObject({ disabled: false });
   });

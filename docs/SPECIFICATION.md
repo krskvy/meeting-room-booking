@@ -9,15 +9,15 @@ implementation where the requirements were silent; the reasoning is in [DECISION
 
 | ID  | Requirement                                                      | Source |
 | --- | ---------------------------------------------------------------- | ------ |
-| F1  | Select a date (previous / next day, date picker, Today shortcut)  | [E]    |
-| F2  | View existing bookings for the selected date                      | [E]    |
-| F3  | Select a booking start and end time                               | [E]    |
-| F4  | Optionally enter a title                                          | [E]    |
-| F5  | Create a booking                                                  | [E]    |
-| F6  | Edit a booking                                                    | [E]    |
-| F7  | Delete a booking, after confirmation                              | [E]    |
-| F8  | Clearly distinguish available and occupied slots                  | [E]    |
-| F9  | The booking date can be changed inside the form                   | [D]    |
+| F1  | Select a date (previous / next day, date picker, Today shortcut) | [E]    |
+| F2  | View existing bookings for the selected date                     | [E]    |
+| F3  | Select a booking start and end time                              | [E]    |
+| F4  | Optionally enter a title                                         | [E]    |
+| F5  | Create a booking                                                 | [E]    |
+| F6  | Edit a booking                                                   | [E]    |
+| F7  | Delete a booking, after confirmation                             | [E]    |
+| F8  | Clearly distinguish available and occupied slots                 | [E]    |
+| F9  | The booking date can be changed inside the form                  | [D]    |
 
 Out of scope: authentication, a real backend or database, several rooms, recurring bookings,
 calendar integrations.
@@ -26,8 +26,8 @@ calendar integrations.
 
 Enforced on the client **and** on the mock server.
 
-| ID  | Rule                                                                             | Source |
-| --- | -------------------------------------------------------------------------------- | ------ |
+| ID  | Rule                                                                              | Source |
+| --- | --------------------------------------------------------------------------------- | ------ |
 | R1  | Start and end are within 09:00–18:00                                              | [E]    |
 | R2  | Start is earlier than end                                                         | [E]    |
 | R3  | Minimum duration is 30 minutes                                                    | [E]    |
@@ -57,12 +57,12 @@ starts in the current minute is still accepted **[D]**.
 
 ## API contract
 
-| Method and path                      | Success              | Errors        |
-| ------------------------------------ | -------------------- | ------------- |
-| `GET /api/bookings?date=YYYY-MM-DD`  | `200` `Booking[]`    | 400, 500      |
-| `POST /api/bookings`                 | `201` `Booking`      | 400, 409, 500 |
-| `PATCH /api/bookings/:id` (partial)  | `200` `Booking`      | 400, 404, 409, 500 |
-| `DELETE /api/bookings/:id`           | `204`                | 400 (R12), 404, 500 |
+| Method and path                     | Success           | Errors              |
+| ----------------------------------- | ----------------- | ------------------- |
+| `GET /api/bookings?date=YYYY-MM-DD` | `200` `Booking[]` | 400, 500            |
+| `POST /api/bookings`                | `201` `Booking`   | 400, 409, 500       |
+| `PATCH /api/bookings/:id` (partial) | `200` `Booking`   | 400, 404, 409, 500  |
+| `DELETE /api/bookings/:id`          | `204`             | 400 (R12), 404, 500 |
 
 ```ts
 type Booking = {
