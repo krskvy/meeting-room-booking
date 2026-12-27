@@ -38,11 +38,11 @@ components ──> hooks (TanStack Query) ──> api (fetch) ──HTTP──> 
   failure into an `ApiError` with an HTTP status (0 when there was no response).
 - **Query (`hooks/`)** owns caching and refetching. Query key: `['bookings', date]`.
 - **Mock server (`mocks/`)** parses untrusted input and runs the rules itself on every write. Production
-  UI code does not import from it; only `main.tsx` does.
+  UI code does not import from it; only `main.tsx` does, as a separate chunk loaded before the app mounts.
 
 ### Replacing the mock with a real backend
 
-Remove the `startMockApi()` call from `main.tsx` and serve `/api/bookings` from the same origin (or
+Render the app directly in `main.tsx` instead of after `startMockApi()`, and serve `/api/bookings` from the same origin (or
 change the base URL in `bookingsApi.ts`). Components and hooks stay as they are.
 
 ## Data flow
