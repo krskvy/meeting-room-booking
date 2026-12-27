@@ -120,7 +120,7 @@ Afterwards, open the URL, create a booking and reload the page. Serve the app fr
 The code, tests and documentation were written by Claude Code (Claude Opus 5.6) from a detailed prompt that
 set the requirements, the stack and the process.
 
-- **AI execution time:** about 20 minutes, from the session's timestamps on 2026-12-27.
+- **AI execution time:** about 15 minutes, from the session's timestamps on 2026-12-27.
 - **Human time** (writing the prompt, review): not measured here.
 
 The assistant ran the tests and checks described in [TESTING.md](docs/TESTING.md) and reviewed its own code.
