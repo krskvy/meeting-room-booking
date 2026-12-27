@@ -22,12 +22,13 @@ export function BookingsPage() {
   const today = toIsoDate(now);
   const [date, setDate] = useState(today);
   const [dialog, setDialog] = useState<OpenDialog>();
-  const [successMessage, setSuccessMessage] = useState('');
+  const [success, setSuccess] = useState({ isOpen: false, message: '' });
   const { data: bookings, isError, isFetching, refetch } = useBookings(date);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const hadDialog = useRef(false);
   const isPast = isPastDate(date, now);
+  const firstFreeSlot = bookings && findFirstFreeSlot(date, bookings, now);
 
   // The dialog returns focus to the button that opened it. If that button is gone, because its slot
   // was booked or its booking deleted, continue from the heading instead of the top of the page.
@@ -49,7 +50,7 @@ export function BookingsPage() {
 
   function finish(message: string) {
     setDialog(undefined);
-    setSuccessMessage(message);
+    setSuccess({ isOpen: true, message });
   }
 
   return (
@@ -62,7 +63,7 @@ export function BookingsPage() {
           variant="contained"
           startIcon={<AddIcon />}
           disabled={isPast || !bookings}
-          onClick={() => bookings && openCreateForm(findFirstFreeSlot(date, bookings, now))}
+          onClick={() => openCreateForm(firstFreeSlot)}
           sx={{ width: { xs: 1, sm: 'auto' } }}
         >
           New booking
@@ -75,7 +76,12 @@ export function BookingsPage() {
             {formatLongDate(date)}
           </Typography>
           <Typography variant="body2" sx={{ mt: 0.5, color: 'text.secondary' }}>
-            {describeDay({ bookings, isPast, isToday: date === today })}
+            {describeDay({
+              count: bookings?.length,
+              isPast,
+              isToday: date === today,
+              hasFreeTime: Boolean(firstFreeSlot),
+            })}
           </Typography>
         </Box>
 
@@ -140,27 +146,35 @@ export function BookingsPage() {
       )}
 
       <Snackbar
-        open={successMessage !== ''}
+        open={success.isOpen}
         autoHideDuration={5000}
-        onClose={(_, reason) => reason !== 'clickaway' && setSuccessMessage('')}
+        onClose={(_, reason) => reason !== 'clickaway' && setSuccess({ ...success, isOpen: false })}
       >
         <Alert severity="success" variant="filled" role="status">
-          {successMessage}
+          {success.message}
         </Alert>
       </Snackbar>
     </>
   );
 }
 
-function describeDay(day: { bookings?: Booking[]; isPast: boolean; isToday: boolean }): string {
-  const { bookings, isPast, isToday } = day;
+function describeDay(day: {
+  count?: number;
+  isPast: boolean;
+  isToday: boolean;
+  hasFreeTime: boolean;
+}): string {
+  const { count, isPast, isToday, hasFreeTime } = day;
   const prefix = isToday ? 'Today. ' : '';
-  if (!bookings) return prefix;
+  if (count === undefined) return prefix;
   if (isPast) {
-    return bookings.length > 0
+    return count > 0
       ? 'This day has passed, so its bookings are read-only.'
       : 'This day has passed. There were no bookings.';
   }
-  if (bookings.length === 0) return `${prefix}No bookings yet. Choose a time to book the room.`;
-  return `${prefix}${bookings.length} ${bookings.length === 1 ? 'booking' : 'bookings'}. Choose an available time to book the room.`;
+  const summary = count === 0 ? 'No bookings yet.' : `${count} booking${count === 1 ? '' : 's'}.`;
+  const hint = hasFreeTime
+    ? 'Choose an available time to book the room.'
+    : 'No time left to book on this day.';
+  return `${prefix}${summary} ${hint}`;
 }

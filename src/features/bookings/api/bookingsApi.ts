@@ -22,6 +22,12 @@ async function request(path: string, init?: RequestInit): Promise<Response> {
   return response;
 }
 
+async function parseBody<T>(response: Response, schema: z.ZodType<T>): Promise<T> {
+  const body = schema.safeParse(await response.json().catch(() => undefined));
+  if (!body.success) throw new ApiError(response.status, 'The server sent an unexpected response.');
+  return body.data;
+}
+
 const sendJson = (method: string, body: unknown): RequestInit => ({
   method,
   headers: { 'Content-Type': 'application/json' },
@@ -30,18 +36,18 @@ const sendJson = (method: string, body: unknown): RequestInit => ({
 
 export async function getBookings(date: string, signal?: AbortSignal): Promise<Booking[]> {
   const response = await request(`${BASE_PATH}?date=${encodeURIComponent(date)}`, { signal });
-  return z.array(bookingSchema).parse(await response.json());
+  return parseBody(response, z.array(bookingSchema));
 }
 
 export async function createBooking(input: BookingInput): Promise<Booking> {
   const response = await request(BASE_PATH, sendJson('POST', input));
-  return bookingSchema.parse(await response.json());
+  return parseBody(response, bookingSchema);
 }
 
 export async function updateBooking(id: string, input: Partial<BookingInput>): Promise<Booking> {
   const path = `${BASE_PATH}/${encodeURIComponent(id)}`;
   const response = await request(path, sendJson('PATCH', input));
-  return bookingSchema.parse(await response.json());
+  return parseBody(response, bookingSchema);
 }
 
 export async function deleteBooking(id: string): Promise<void> {
