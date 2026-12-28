@@ -3,7 +3,7 @@
 A small application for booking one meeting room between 09:00 and 18:00. It was built as a frontend
 technical assessment for Mad Devs.
 
-**Live demo:** not deployed yet, see [Deployment](#deployment).
+**Live demo:** <https://meeting-room-booking-iota-silk.vercel.app>
 
 | Daily timeline                        | Recovery from a server conflict            |
 | ------------------------------------- | ------------------------------------------ |
@@ -109,18 +109,19 @@ More detail: [specification](docs/SPECIFICATION.md) · [architecture](docs/ARCHI
 The app is a static site and needs no environment variables. MSW's worker is in `public/`, so it is part of
 the build.
 
-- **Vercel:** import the repository. The Vite preset is detected (build `npm run build`, output `dist`).
-  From the command line: `npx vercel login`, then `npx vercel --prod`.
-- **Netlify:** `npm run build`, `npx netlify login`, then `npx netlify deploy --prod --dir dist`.
+The live demo runs on Vercel. To publish a new version of it, run `npm run build`, then
+`npx vercel deploy dist --prod --project meeting-room-booking`.
 
-Afterwards, open the URL, create a booking and reload the page. Serve the app from the root of a domain.
+To host it elsewhere, serve `dist/` from the root of any HTTPS domain. Vercel and Netlify also detect the
+Vite project when the repository is imported.
 
 ## Development time and use of AI
 
 The code, tests and documentation were written by Claude Code (Claude Opus 5.6) from a detailed prompt that
 set the requirements, the stack and the process.
 
-- **AI execution time:** about 15 minutes, from the session's timestamps on 2026-12-27.
+- **AI execution time:** about 15 minutes for the implementation, from the session's timestamps on
+  2026-12-27. Deployment followed on 2026-12-28.
 - **Human time** (writing the prompt, review): not measured here.
 
 The assistant ran the tests and checks described in [TESTING.md](docs/TESTING.md) and reviewed its own code.

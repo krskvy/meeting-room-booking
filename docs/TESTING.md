@@ -46,6 +46,7 @@ Run on 2026-12-27, macOS, Node 22.24, Chromium from Playwright 1.66:
 
 One-off checks that are not part of the repository:
 
+- The E2E suite against the live demo on 2026-12-28: 8 passed.
 - axe-core on the page, form, conflict, delete and loading-error states: no violations.
 - Keyboard: tab order, opening a slot with Enter, Escape returns focus, focus after a deletion, typing a date.
 - No horizontal scrolling at 320 px and 375 px.

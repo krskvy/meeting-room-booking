@@ -62,4 +62,4 @@ then
 - [x] Q2 Usable at 375 px width _(E2E on a mobile viewport, screenshots)_
 - [x] Q3 Lint, type check, unit, integration and E2E tests pass _(see TESTING.md)_
 - [x] Q4 Production build works, including the service worker _(E2E runs on the production build)_
-- [ ] Q5 Live demo deployed and verified — **open**: needs a Vercel or Netlify account, see README
+- [x] Q5 Live demo deployed and verified _(E2E suite run against <https://meeting-room-booking-iota-silk.vercel.app>)_
